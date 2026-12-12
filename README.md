@@ -1,110 +1,27 @@
-# MATLAB / Statistics / LaTex Workspace
+# just-statistics
 
-This is an AI enabled workspace for Matlab, LaTex, and Statistics.
+A VS Code workspace for studying statistics with GitHub Copilot as a tutor. It has custom Copilot chat modes, prompts and instructions for MATLAB and LaTeX, so Copilot can explain a topic step by step, write and run MATLAB files, and turn prompts into LaTeX.
 
-## What Is This?
+Active: 2025.
 
-Follow the setup below to be able to do the following:
+## What's here
 
-- Act like a Matlab Tutor
-- Generate LaTex from prompts
-- Run Matlab files from prompts
+| Path | What it is |
+| --- | --- |
+| `.github/chatmodes/` | `Matlab` and `LaTeX` chat modes for Copilot Chat |
+| `.github/prompts/` | `matlab-tutor` and `latex-tutor` prompts |
+| `.github/instructions/` | Rules Copilot follows for `.m`, `.tex` and PDF work |
+| `matlab/` | A tiny example: `functions/add_numbers.m`, a demo and a test |
+| `tex/examples/example.tex` | An example LaTeX file |
+| `docs/pdfs/` | Where textbooks and PDFs go as references (empty, not committed) |
+| `.vscode/` | Recommended extensions, settings and the GitHub MCP server config |
 
-## How To Use This
+How it was used:
 
-Study from PDFs with Copilot (limitation + workflow):
+- Switch Copilot Chat to the `Matlab` or `LaTeX` chat mode and prompt as normal. It writes files following the instructions in `.github`.
+- Copilot can't read local PDFs. Put them in `docs/pdfs` and mention one by name; Copilot uses the title to find a public table of contents and points you to the right chapters (see `.github/instructions/pdf.instructions.md`).
+- Setup needs Git, VS Code with GitHub Copilot, MATLAB with the MATLAB VS Code extension, and a LaTeX install.
 
-- Copilot Chat cannot open or read your local PDFs directly.
-- Put textbooks and PDFs in `docs/pdfs` as references.
-- When you mention a PDF, Copilot will use the filename to infer the title, find a public table of contents online, map your topic to likely chapters, and point you to relevant concepts and sources. It won’t quote the PDF itself.
-- See `.github/instructions/pdf.instructions.md` for the exact workflow Copilot follows.
+## Status
 
-Generate Matlab or LaTex files
-
-- Switch the Github Copilot Chatmode from Agent/Ask/Edit to Matlab or LaTex
-- Prompt Copilot as normal. It will use the instructions in `.github` to generate the respective files
-
-## Setup
-
-There is no quickstart because there are a few things to setup
-
-### Setup: Git, VS Code, and GitHub Copilot
-
-1. Install Git (macOS)
-
-- Check if installed:
-
-```bash
-git --version
-```
-
-- If missing, install one of:
-
-```bash
-# Option A: Apple Command Line Tools
-xcode-select --install
-
-# Option B: Homebrew
-brew install git
-```
-
-- Configure your identity:
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-```
-
-2.5. Install homebrew
-
-Homebrew is a package manager for Mac. See more on the [Homebrew Website](https://brew.sh/)
-
-Run these commands in the terminal to install.
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-echo 'eval "$($(brew --prefix)/bin/brew shellenv)"' >> ~/.zshrc
-eval "$(/opt/homebrew/bin/brew shellenv)"
-```
-
-This will add a new command to run in the terminal: "brew". You will see it used below.
-
-2. Install VS Code
-
-- Download: https://code.visualstudio.com/
-- Optional via Homebrew:
-
-```bash
-brew install --cask visual-studio-code
-```
-
-3. Set up GitHub Copilot in VS Code
-
-- Install the “GitHub Copilot” extension (see Recommendations in the Extensions view).
-- Sign in to GitHub when prompted and enable Copilot for your account.
-
-Set up the VSCode Copilot Settings:
-
-- Move `"chat.tools.autoApprove": true` from your workspace settings in `./.vscode/settings.json` to your user settings in `~/.vscode/settings.json`
-- Move `mcp.json` from your workspace vscode folder in `./.vscode` to your user vscode folder in `~/.vscode`
-
-### Set Up LaTex
-
-1. Install LaTex
-
-```bash
-brew install --cask mactex
-echo 'export PATH="/Library/TeX/texbin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
-latexmk -v
-kpsewhich article.cls
-```
-
-2. Install the VSCode Extension
-
-### Set Up Matlab
-
-1. install matlab: https://www.mathworks.com/products/get-matlab.html
-2. install the matlab vscode extension
-   vscode matlab docs: https://www.mathworks.com/help/cloudcenter/ug/run-matlab-in-visual-studio-code.html
-   get extension: https://marketplace.visualstudio.com/items?itemName=MathWorks.language-matlab
+Archived in December 2026 in a repo cleanup.
